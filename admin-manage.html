@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage word definitions and pronunciations for Mafkoora publications.">
+    <title>Mafkoora — Manage Words</title>
+    <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="navbar-brand">
+                <div class="navbar-logo">م</div>
+                <div>
+                    <div class="navbar-title">Maf<span>koora</span></div>
+                    <div class="navbar-subtitle">Research & Development</div>
+                </div>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+            <ul class="navbar-nav" id="navMenu">
+                <li><a href="index.html"><span class="nav-icon">📚</span> Library</a></li>
+                <li><a href="admin.html" class="active"><span class="nav-icon">⚙️</span> Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="reader-header">
+        <a href="admin.html" class="back-btn" title="Back to Dashboard">←</a>
+        <div class="reader-info">
+            <h2>Manage Word Definitions</h2>
+            <p>Add, edit, or remove interactive word definitions</p>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container" style="max-width: 780px;">
+
+            <!-- PDF Selector -->
+            <div class="form-group">
+                <label class="form-label" for="pdfSelector">Select Publication</label>
+                <select class="form-select" id="pdfSelector">
+                    <option value="">Choose a publication...</option>
+                    <!-- Populated by JS -->
+                </select>
+            </div>
+
+            <!-- Selected PDF Info -->
+            <div id="selectedPdfInfo" style="display: none;">
+                <div
+                    style="background: var(--ivory); border: 1px solid var(--sandstone); border-radius: var(--radius-md); padding: 16px 20px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <h3 id="selectedPdfTitle" style="font-size: 1rem; margin-bottom: 2px;">PDF Title</h3>
+                        <p id="selectedPdfMeta" style="font-size: 0.8rem; color: var(--warm-gray);">Category • Month</p>
+                    </div>
+                    <span class="table-word-count"><span>📝</span> <span id="selectedWordCount">0</span> words</span>
+                </div>
+
+                <!-- Action Bar -->
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+                    <h3 style="display: flex; align-items: center; gap: 8px;">📖 Defined Words</h3>
+                    <button class="btn btn-primary" id="addWordBtn" style="font-size: 0.8rem; padding: 8px 16px;">+ Add
+                        Word</button>
+                </div>
+
+                <!-- Word List -->
+                <div class="word-list" id="wordList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" style="text-align: center; padding: 60px 20px; color: var(--warm-gray);">
+                <div style="font-size: 3rem; margin-bottom: 12px;">📖</div>
+                <h3 style="color: var(--charcoal); margin-bottom: 8px;">Select a Publication</h3>
+                <p style="font-size: 0.9rem;">Choose a publication from the dropdown above to manage its word
+                    definitions.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Add/Edit Word Modal -->
+    <div class="add-word-modal" id="wordFormModal">
+        <div class="add-word-content">
+            <div class="add-word-header">
+                <h3 id="wordFormTitle">📝 Add New Word</h3>
+                <button class="popup-close" id="wordFormClose">✕</button>
+            </div>
+            <div class="add-word-body">
+                <div class="form-group">
+                    <label class="form-label" for="wordInput">Word</label>
+                    <input type="text" class="form-input" id="wordInput" placeholder="e.g. Ghazal">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="pronunciationInput">Pronunciation</label>
+                    <input type="text" class="form-input" id="pronunciationInput" placeholder="e.g. /ɡʌˈzʌl/">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="posInput">Part of Speech</label>
+                    <select class="form-select" id="posInput">
+                        <option value="noun">Noun</option>
+                        <option value="verb">Verb</option>
+                        <option value="adjective">Adjective</option>
+                        <option value="adverb">Adverb</option>
+                        <option value="noun / adjective">Noun / Adjective</option>
+                        <option value="verb (gerund)">Verb (Gerund)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="definitionInput">Definition</label>
+                    <textarea class="form-textarea" id="definitionInput" placeholder="Enter the complete definition..."
+                        style="min-height: 120px;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="originInput">Origin</label>
+                    <input type="text" class="form-input" id="originInput" placeholder="e.g. Arabic غزل">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="relatedInput">Related Words (comma separated)</label>
+                    <input type="text" class="form-input" id="relatedInput" placeholder="e.g. Sher, Qasida, Nazm">
+                </div>
+                <div style="display: flex; gap: 12px; justify-content: flex-end; padding-top: 8px;">
+                    <button class="btn btn-secondary" id="wordFormCancel">Cancel</button>
+                    <button class="btn btn-primary" id="wordFormSave">💾 Save Word</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-brand">Maf<span>koora</span></div>
+        <p class="footer-tagline">Evolving the Nation through Education & Arts</p>
+        <p class="footer-copy">© 2026 Mafkoora Research & Development Centre, Peshawar. All rights reserved.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

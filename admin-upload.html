@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Upload new PDF publications to the Mafkoora library.">
+    <title>Mafkoora — Upload PDF</title>
+    <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="navbar-brand">
+                <div class="navbar-logo">م</div>
+                <div>
+                    <div class="navbar-title">Maf<span>koora</span></div>
+                    <div class="navbar-subtitle">Research & Development</div>
+                </div>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+            <ul class="navbar-nav" id="navMenu">
+                <li><a href="index.html"><span class="nav-icon">📚</span> Library</a></li>
+                <li><a href="admin.html" class="active"><span class="nav-icon">⚙️</span> Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="reader-header">
+        <a href="admin.html" class="back-btn" title="Back to Dashboard">←</a>
+        <div class="reader-info">
+            <h2>Upload New Publication</h2>
+            <p>Add a new PDF to the Mafkoora library</p>
+        </div>
+    </div>
+
+    <!-- Upload Form -->
+    <section class="section">
+        <div class="container" style="max-width: 680px;">
+
+            <!-- File Upload -->
+            <div class="form-group">
+                <label class="form-label">PDF File</label>
+                <div class="file-upload" id="fileUpload">
+                    <div class="file-upload-icon">📄</div>
+                    <p class="file-upload-text">Drag & drop your PDF here</p>
+                    <p class="file-upload-hint">or click to browse — Max 50MB</p>
+                </div>
+            </div>
+
+            <!-- Title -->
+            <div class="form-group">
+                <label class="form-label" for="pdfTitle">Publication Title</label>
+                <input type="text" class="form-input" id="pdfTitle" placeholder="e.g. Alima — Monthly Literary Review">
+            </div>
+
+            <!-- Category & Month Row -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="form-group">
+                    <label class="form-label" for="pdfCategory">Category</label>
+                    <select class="form-select" id="pdfCategory">
+                        <option value="">Select category</option>
+                        <option value="ALIMA">Alima</option>
+                        <option value="RANABAN">Ranaban</option>
+                        <option value="AMUSEEN">Amuseen</option>
+                        <option value="SARDARYAB">Sardaryab</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="pdfMonth">Month</label>
+                    <input type="month" class="form-input" id="pdfMonth">
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+                <label class="form-label" for="pdfDesc">Description</label>
+                <textarea class="form-textarea" id="pdfDesc"
+                    placeholder="Brief description of the publication content..."></textarea>
+            </div>
+
+            <!-- Preview Card -->
+            <div class="form-group">
+                <label class="form-label">Preview</label>
+                <div class="pdf-card" style="cursor: default;">
+                    <div class="pdf-card-cover">
+                        <span id="previewEmoji">📄</span>
+                        <span class="pdf-card-badge" id="previewBadge">CATEGORY</span>
+                    </div>
+                    <div class="pdf-card-body">
+                        <h3 class="pdf-card-title" id="previewTitle">Publication Title</h3>
+                        <p class="pdf-card-description" id="previewDesc">Description will appear here as you type...</p>
+                        <div class="pdf-card-meta">
+                            <span><span class="meta-icon">📅</span> <span id="previewMonth">Month</span></span>
+                            <span><span class="meta-icon">📝</span> 0 words defined</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div
+                style="display: flex; gap: 12px; justify-content: flex-end; padding-top: 16px; border-top: 1px solid var(--sandstone);">
+                <a href="admin.html" class="btn btn-secondary">Cancel</a>
+                <button class="btn btn-primary" id="uploadBtn">📤 Upload Publication</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-brand">Maf<span>koora</span></div>
+        <p class="footer-tagline">Evolving the Nation through Education & Arts</p>
+        <p class="footer-copy">© 2026 Mafkoora Research & Development Centre, Peshawar. All rights reserved.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>
